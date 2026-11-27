@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15120f">
+<title>MH3 Unit 3 Listening</title>
+<style>
+:root{--bg:#15120f;--card:#221d18;--card2:#2c261f;--line:#3a3229;--text:#f1e9dd;--mute:#a89d8d;--acc:#e0a24a;--ok:#6fbf73;--bad:#e2655a;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(150px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;background:rgba(21,18,15,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px 0}
+h1{font-size:17px;margin:0 0 8px;letter-spacing:.2px}
+h1 small{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;padding:10px 0;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:600 15px inherit;font-family:inherit}
+.tab.on{color:var(--acc);border-color:var(--acc)}
+main{max-width:640px;margin:0 auto;padding:12px 14px}
+#stageWrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+#stageWrap iframe,#stageWrap #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+#cover{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#3a2d1c,#15120f);display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;pointer-events:none;color:var(--mute);text-align:center;padding:10px}
+#cover b{font-size:42px;color:var(--acc)}
+#hint{display:none;background:#3b2a12;border:1px solid var(--acc);color:var(--text);border-radius:10px;padding:8px 10px;font-size:14px;margin-bottom:10px}
+#err{display:none;background:#3b1714;border:1px solid var(--bad);border-radius:10px;padding:8px 10px;font-size:14px;margin-bottom:10px}
+#err a{color:var(--acc)}
+.search{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;margin-bottom:6px}
+.grp{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;margin-bottom:6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+.row.on{border-color:var(--acc);background:var(--card2)}
+.row .n{width:26px;flex:none;color:var(--mute);font-size:13px;text-align:center}
+.row .t{flex:1;min-width:0}
+.row .c{font-size:13px;color:var(--acc)}
+.row .ti{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.row .sp{font-size:12px;color:var(--mute);margin-top:2px}
+.tag{display:inline-block;font-size:10px;border:1px solid var(--mute);color:var(--mute);border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:middle}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(34,29,24,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#bar .in{max-width:640px;margin:0 auto}
+#bar .nm{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+#bar .tm{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc);margin:4px 0}
+.ctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:4px}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:11px 16px;font:600 15px inherit;font-family:inherit}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1b1408}
+.btn.big{width:64px;height:48px;font-size:20px;padding:0}
+.btn:disabled{opacity:.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin:10px 0 4px}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:16px;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--mute);border-radius:999px;padding:6px 11px;font:13px inherit;font-family:inherit}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#1b1408;font-weight:600}
+.res{display:none;margin-top:12px;border-radius:12px;padding:12px;border:1px solid var(--line)}
+.res.ok{border-color:var(--ok);background:rgba(111,191,115,.1)}
+.res.no{border-color:var(--bad);background:rgba(226,101,90,.1)}
+.res h3{margin:0 0 6px;font-size:18px}
+.res .ln{font-size:15px;margin:2px 0}
+.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}
+.score{display:flex;gap:8px;margin-bottom:12px}
+.score div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.score b{display:block;font-size:20px}
+.score span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px}
+.qctl{display:flex;gap:8px;margin-top:10px}
+.qctl .btn{flex:1}
+.mute{color:var(--mute);font-size:13px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Music History 3<small>Unit 3 listening</small></h1>
+  <div class="tabs">
+    <button class="tab on" data-tab="listen">Listen</button>
+    <button class="tab" data-tab="quiz">Quiz</button>
+  </div>
+</header>
+
+<main>
+  <div id="stageWrap"><div id="yt"></div><div id="cover"><b>?</b><div>Mystery clip. Pick a composer and a piece.</div></div></div>
+  <div id="hint">Your phone blocked autoplay. Tap the video once to start it.</div>
+  <div id="err"></div>
+
+  <section id="listen">
+    <input class="search" id="q" type="search" placeholder="Filter by composer or title" autocomplete="off">
+    <div id="list"></div>
+    <p class="mute">Playback is limited to the span you are responsible for. Pieces with no span play in full. The scrubber covers just that span.</p>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="score">
+      <div><b id="sCor">0</b><span>Correct</span></div>
+      <div><b id="sTot">0</b><span>Answered</span></div>
+      <div><b id="sStr">0</b><span>Streak</span></div>
+    </div>
+
+    <div class="card">
+      <div class="mute">Pool</div>
+      <div class="chips" id="chips"></div>
+      <div class="mute" id="poolInfo" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <div class="qctl" style="margin-top:0">
+        <button class="btn pri" id="next">Play a clip</button>
+        <button class="btn" id="replay" disabled>Replay</button>
+        <button class="btn" id="pp" disabled>Pause</button>
+      </div>
+      <div class="tm mute" id="qtime" style="margin-top:8px;text-align:center">30 second random clips</div>
+
+      <label for="selC">Composer</label>
+      <select id="selC"></select>
+      <label for="selP">Piece</label>
+      <select id="selP"></select>
+      <div class="qctl"><button class="btn pri" id="submit" disabled>Submit answer</button></div>
+
+      <div class="res" id="res">
+        <h3 id="resH"></h3>
+        <div class="ln" id="resC"></div>
+        <div class="ln" id="resP"></div>
+        <div class="ln mute" id="resW" style="margin-top:6px"></div>
+        <div class="qctl"><button class="btn" id="more">Keep playing</button><button class="btn pri" id="next2">Next clip</button></div>
+      </div>
+    </div>
+    <div class="qctl"><button class="btn" id="resetStats">Reset score</button></div>
+  </section>
+</main>
+
+<div id="bar">
+  <div class="in">
+    <div class="nm" id="bnm">Tap a piece to play it</div>
+    <input type="range" id="seek" min="0" max="1" step="1" value="0">
+    <div class="tm"><span id="bcur">0:00</span><span id="bspan"></span><span id="bend">0:00</span></div>
+    <div class="ctl">
+      <button class="btn" id="b-10">-10s</button>
+      <button class="btn pri big" id="bpp">&#9654;</button>
+      <button class="btn" id="b+10">+10s</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* [lecture, composer, title, videoId, spanStart(s), spanEnd(s), note] */
+const L1='10.2 Electronic Music', L2='11 Minimalism', L3='12.1 Experimentalism', L4='12.2 Deep Listening', L5='14.1 All Human Gestures', L6='14.2 Vocal Music', L7='15.1 Early Aughts to Now';
+const RAW=[
+[L1,'Pierre Schaeffer','Cinq études de bruits, Étude 1','9i1bLCrakEE',1,172,''],
+[L1,'Karlheinz Stockhausen','Studie II','Yc_FfWnttGw',0,183,''],
+[L1,'György Ligeti','Artikulation','71hNl_skTZQ',0,232,''],
+[L1,'Krzysztof Penderecki','Threnody to the Victims of Hiroshima','p9xAjiZo7go',0,603,'sub'],
+[L2,'Terry Riley','In C','AVfAoNHjTHQ',0,2730,''],
+[L2,'Steve Reich','Piano Phase','wNVzDGnkbDI',0,1314,''],
+[L2,'Steve Reich','Music for 18 Musicians','kKO3IcvdWUQ',0,4039,''],
+[L2,'Philip Glass','Einstein on the Beach, Knee Play 5','O0I_ef7f--k',0,330,''],
+[L2,'John Adams','Phrygian Gates','DixKnE9HqIU',0,1454,''],
+[L2,'Julius Eastman','Gay Guerrilla','47NKCiv6hYo',0,1748,'sub'],
+[L3,'Benjamin Patterson','Paper Piece','6lgRJe7R8Hs',0,493,''],
+[L3,'La Monte Young','Composition 1960 #7','eej1K-VCRv0',0,900,'cap'],
+[L3,'Yoko Ono','Why','D4x1_9lnvnc',0,159,''],
+[L3,'Meredith Monk','Dolmen Music, Overture','7su7d76LhWg',1,196,''],
+[L3,'Laurie Anderson','O Superman','Vkfpi2H8tOE',0,507,''],
+[L4,'Pauline Oliveros','Sound Patterns','Bfb0kh-tY-A',0,233,''],
+[L4,'Pauline Oliveros','Bye Bye Butterfly','urrnrDY1O3w',0,485,''],
+[L4,'Antoine Beuger','unwritten page','hCzLmM5DUwM',0,640,''],
+[L4,'John Adams','Become Ocean','dGva1NVWRXk',1920,2534,''],
+[L5,'Luciano Berio','Sinfonia, mvt. 3','9YU-V2C4ryU',0,686,''],
+[L5,'George Crumb','Black Angels, Devil-Music and Danse Macabre','etHtCVeU4-I',213,370,''],
+[L5,'George Rochberg','String Quartet No. 3, mvt. III','z9alrp5OwX0',0,872,''],
+[L6,'David Del Tredici','Final Alice, No. 1','eXblaG_dZaw',0,256,''],
+[L6,'Dominick Argento','The Andrée Expedition, No. 9: Illness and Drugs','vnUaj0xDbQw',0,108,''],
+[L6,'Dominick Argento','The Andrée Expedition, No. 10: Hallucinations','pMznIySUmMI',0,184,''],
+[L6,'Dominick Argento','The Andrée Expedition, No. 13: Final Words','gmjrCtXWeT8',0,148,''],
+[L6,'John Adams','Nixon in China, Nixon’s Aria','cqKZIzZPLgg',725,1140,''],
+[L6,'John Adams','Nixon in China, Chiang Ch’ing’s Aria','s5bFlAxgpco',2649,3045,''],
+[L6,'Libby Larsen','Try Me, Good King, No. 2: Anne Boleyn','XWjMYznZwwU',0,276,''],
+[L7,'Judd Greenstein','Change','ycYDQ0_NI24',0,808,''],
+[L7,'Caroline Shaw','Partita for 8 Voices, Courante','Wj9wW9Z8R-4',0,539,''],
+[L7,'Lewis Krauthamer','Chamber Symphony No. 3, Nocturne','vh3oS89luZk',0,2080,'whole'],
+[L7,'Pamela Z','From','dhbYVywfQ_s',0,543,'']
+];
+const LECS=[L1,L2,L3,L4,L5,L6,L7];
+const P=RAW.map((r,i)=>({i,lec:r[0],comp:r[1],title:r[2],vid:r[3],s:r[4],e:r[5],note:r[6]}));
+const CLIP=30;
+const $=id=>document.getElementById(id);
+const fmt=t=>{t=Math.max(0,Math.round(t));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');};
+const lastName=n=>{const w=n.split(' ');return n==='La Monte Young'?'Young':n==='David Del Tredici'?'Del Tredici':n==='Pamela Z'?'Z':w[w.length-1];};
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- player ---------- */
+let yt=null,ready=false,queued=null;
+const S={p:null,s:0,e:0,mode:null,fin:false};
+let hintT=null;
+window.onYouTubeIframeAPIReady=function(){
+  yt=new YT.Player('yt',{width:'100%',height:'100%',
+    playerVars:{playsinline:1,controls:0,disablekb:1,fs:0,rel:0,modestbranding:1,iv_load_policy:3,origin:location.origin},
+    events:{onReady:()=>{ready=true;if(queued){const q=queued;queued=null;begin(q.p,q.s,q.e,q.mode);}},
+            onStateChange:onState,onError:onErr}});
+};
+(function(){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);})();
+
+function showErr(msg){const e=$('err');e.innerHTML=msg;e.style.display='block';}
+function clearErr(){$('err').style.display='none';}
+function onErr(ev){
+  const p=S.p;const link=p?` <a href="https://www.youtube.com/watch?v=${p.vid}&t=${p.s}s" target="_blank" rel="noopener">Open on YouTube</a>`:'';
+  showErr('This video would not play here (code '+ev.data+').'+link);
+}
+function begin(p,s,e,mode){
+  clearErr();$('hint').style.display='none';
+  S.p=p;S.s=s;S.e=e;S.mode=mode;S.fin=false;
+  if(!ready){queued={p,s,e,mode};return;}
+  yt.loadVideoById({videoId:p.vid,startSeconds:s});
+  clearTimeout(hintT);
+  hintT=setTimeout(()=>{if(yt.getPlayerState()!==1){$('hint').style.display='block';$('cover').style.display='none';}},2800);
+}
+function onState(ev){
+  if(ev.data===1){clearTimeout(hintT);$('hint').style.display='none';if(S.mode==='quiz'&&!answered)$('cover').style.display='flex';}
+  syncButtons();
+}
+function isPlaying(){return ready&&yt.getPlayerState()===1;}
+function syncButtons(){
+  const pl=isPlaying();
+  $('bpp').innerHTML=pl?'&#10074;&#10074;':'&#9654;';
+  $('pp').textContent=pl?'Pause':'Resume';
+}
+setInterval(()=>{
+  if(!ready||!S.p||!yt.getCurrentTime)return;
+  const st=yt.getPlayerState();
+  const t=yt.getCurrentTime();
+  if(st===1&&t>=S.e-0.2&&!S.fin){
+    S.fin=true;yt.pauseVideo();
+    if(S.mode==='listen'){yt.seekTo(S.s,true);}
+    else{$('qtime').textContent='Clip finished. Replay it or go on.';}
+  }
+  if(S.mode==='listen'){
+    const c=Math.min(Math.max(t,S.s),S.e);
+    if(!seeking){$('seek').value=c;}
+    $('bcur').textContent=fmt(c-S.s);
+  }else if(S.mode==='quiz'&&!S.fin&&st===1){
+    $('qtime').textContent=fmt(Math.max(0,t-qStart))+' / '+fmt(CLIP);
+  }
+},200);
+
+/* ---------- tabs ---------- */
+let tab='listen';
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  tab=b.dataset.tab;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  $('listen').classList.toggle('hide',tab!=='listen');
+  $('quiz').classList.toggle('hide',tab!=='quiz');
+  $('bar').classList.toggle('hide',tab!=='listen');
+  document.body.style.paddingBottom=tab==='listen'?'':'40px';
+  if(ready&&isPlaying())yt.pauseVideo();
+  S.p=null;S.mode=null;clearErr();$('hint').style.display='none';
+  $('cover').style.display='none';
+  if(tab==='quiz'){resetQuizUI();}
+  else{ $('bnm').textContent='Tap a piece to play it';$('bspan').textContent='';$('bend').textContent='0:00';$('bcur').textContent='0:00';$('seek').value=0; document.querySelectorAll('.row').forEach(r=>r.classList.remove('on')); }
+});
+
+/* ---------- listen ---------- */
+let seeking=false;
+function renderList(){
+  const q=$('q').value.trim().toLowerCase();
+  let h='';
+  LECS.forEach(l=>{
+    const items=P.filter(p=>p.lec===l&&(!q||(p.comp+' '+p.title).toLowerCase().includes(q)));
+    if(!items.length)return;
+    h+=`<div class="grp">Lecture ${l}</div>`;
+    items.forEach(p=>{
+      const tag=p.note==='sub'?'<span class="tag">alt recording</span>':p.note==='cap'?'<span class="tag">first 15 min</span>':p.note==='whole'?'<span class="tag">full video</span>':'';
+      h+=`<button class="row" data-i="${p.i}"><span class="n">${p.i+1}</span><span class="t"><div class="c">${p.comp}</div><div class="ti">${p.title}${tag}</div><div class="sp">${p.s===0&&p.note!=='cap'?'Whole piece, '+fmt(p.e):(p.note==='cap'?'First '+fmt(p.e):'Span '+fmt(p.s)+' to '+fmt(p.e)+' ('+fmt(p.e-p.s)+')')}</div></span></button>`;
+    });
+  });
+  $('list').innerHTML=h||'<p class="mute">No matches.</p>';
+  if(S.mode==='listen'&&S.p)markRow(S.p.i);
+}
+function markRow(i){document.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',+r.dataset.i===i));}
+$('list').onclick=e=>{
+  const r=e.target.closest('.row');if(!r)return;
+  const p=P[+r.dataset.i];
+  begin(p,p.s,p.e,'listen');
+  markRow(p.i);
+  $('bnm').textContent=p.comp+': '+p.title;
+  $('seek').min=p.s;$('seek').max=p.e;$('seek').value=p.s;
+  $('bspan').textContent='of '+fmt(p.e-p.s);$('bend').textContent=fmt(p.e-p.s);
+};
+$('q').oninput=renderList;
+$('bpp').onclick=()=>{if(!ready||!S.p)return;if(isPlaying())yt.pauseVideo();else{if(S.fin){S.fin=false;yt.seekTo(S.s,true);}yt.playVideo();}};
+$('b-10').onclick=()=>{if(!ready||!S.p)return;S.fin=false;yt.seekTo(Math.max(S.s,yt.getCurrentTime()-10),true);};
+$('b+10').onclick=()=>{if(!ready||!S.p)return;S.fin=false;yt.seekTo(Math.min(S.e-1,yt.getCurrentTime()+10),true);};
+$('seek').addEventListener('input',()=>{seeking=true;$('bcur').textContent=fmt(+$('seek').value-S.s);});
+$('seek').addEventListener('change',()=>{seeking=false;if(ready&&S.p){S.fin=false;yt.seekTo(+$('seek').value,true);}});
+
+/* ---------- quiz ---------- */
+let stats=ls('mh3_stats',{cor:0,tot:0,str:0});
+let missed=new Set(ls('mh3_missed',[]));
+let poolLecs=new Set(LECS);let onlyMissed=false;
+let cur=null,qStart=0,answered=true,bag=[];
+const comps=[...new Set(P.map(p=>p.comp))].sort((a,b)=>lastName(a).localeCompare(lastName(b)));
+const pieces=[...P].sort((a,b)=>a.title.localeCompare(b.title,undefined,{sensitivity:'base'}));
+$('selC').innerHTML='<option value="">Choose composer</option>'+comps.map(c=>`<option>${c}</option>`).join('');
+$('selP').innerHTML='<option value="">Choose piece</option>'+pieces.map(p=>`<option value="${p.i}">${p.title}</option>`).join('');
+function renderChips(){
+  $('chips').innerHTML=LECS.map(l=>`<button class="chip ${poolLecs.has(l)?'on':''}" data-l="${l}">${l.split(' ')[0]}</button>`).join('')+
+   `<button class="chip ${onlyMissed?'on':''}" data-m="1">My misses (${missed.size})</button>`;
+  const n=pool().length;$('poolInfo').textContent=n+' piece'+(n===1?'':'s')+' in the pool. Chips are lecture numbers: '+LECS.map(l=>l.split(' ')[0]+' '+l.split(' ').slice(1).join(' ')).join(', ')+'.';
+}
+function pool(){return P.filter(p=>poolLecs.has(p.lec)&&(!onlyMissed||missed.has(p.i)));}
+$('chips').onclick=e=>{
+  const c=e.target.closest('.chip');if(!c)return;
+  if(c.dataset.m){onlyMissed=!onlyMissed;}
+  else{const l=c.dataset.l;if(poolLecs.has(l)){if(poolLecs.size>1)poolLecs.delete(l);}else poolLecs.add(l);}
+  bag=[];renderChips();
+};
+function drawNext(){
+  const pl=pool();if(!pl.length)return null;
+  if(!bag.length){bag=pl.map(p=>p.i).sort(()=>Math.random()-.5);if(cur&&bag.length>1&&bag[bag.length-1]===cur.i){bag.unshift(bag.pop());}}
+  let i;do{i=bag.pop();}while(i!==undefined&&!pl.some(p=>p.i===i));
+  return i===undefined?drawNext():P[i];
+}
+function resetQuizUI(){
+  $('sCor').textContent=stats.cor;$('sTot').textContent=stats.tot;$('sStr').textContent=stats.str;
+  renderChips();
+  $('stageWrap').style.display='';
+  $('cover').style.display=(cur&&!answered)?'flex':'none';
+  if(cur&&!answered)$('qtime').textContent='Clip paused. Hit Replay to hear it again.';
+}
+function newClip(){
+  const p=drawNext();
+  if(!p){showErr('Nothing in the pool. Turn on a lecture chip.');return;}
+  clearErr();
+  cur=p;answered=false;
+  const lo=p.s,hi=Math.max(lo,p.e-CLIP);
+  qStart=Math.floor(lo+Math.random()*(hi-lo+1));
+  $('selC').value='';$('selP').value='';
+  $('res').style.display='none';
+  $('submit').disabled=false;$('replay').disabled=false;$('pp').disabled=false;
+  $('next').textContent='Skip to next clip';
+  $('qtime').textContent='0:00 / '+fmt(CLIP);
+  $('cover').style.display='flex';
+  begin(p,qStart,qStart+CLIP,'quiz');
+}
+$('next').onclick=newClip;$('next2').onclick=newClip;
+$('replay').onclick=()=>{if(!cur)return;$('cover').style.display=answered?'none':'flex';begin(cur,qStart,qStart+CLIP,'quiz');};
+$('pp').onclick=()=>{if(!ready||!cur)return;if(isPlaying())yt.pauseVideo();else{if(S.fin){begin(cur,qStart,S.e,'quiz');}else yt.playVideo();}};
+$('more').onclick=()=>{if(!cur||!ready)return;S.e=cur.e;S.fin=false;S.mode='quiz';if(!isPlaying()){yt.seekTo(S.s+CLIP,true);yt.playVideo();}$('qtime').textContent='Playing on to the end of your span.';};
+$('submit').onclick=()=>{
+  if(!cur||answered)return;
+  const c=$('selC').value,pi=$('selP').value;
+  if(!c||pi===''){$('qtime').textContent='Pick a composer and a piece first.';return;}
+  answered=true;
+  const cOk=c===cur.comp,pOk=+pi===cur.i,ok=cOk&&pOk;
+  stats.tot++;if(ok){stats.cor++;stats.str++;missed.delete(cur.i);}else{stats.str=0;missed.add(cur.i);}
+  sv('mh3_stats',stats);sv('mh3_missed',[...missed]);
+  $('sCor').textContent=stats.cor;$('sTot').textContent=stats.tot;$('sStr').textContent=stats.str;
+  const r=$('res');r.className='res '+(ok?'ok':'no');r.style.display='block';
+  $('resH').textContent=ok?'Correct':(cOk||pOk?'Half right':'Not quite');
+  $('resC').innerHTML=`Composer: <b class="${cOk?'ok-t':'bad-t'}">${cOk?'right':'wrong'}</b> (${cur.comp})`;
+  $('resP').innerHTML=`Piece: <b class="${pOk?'ok-t':'bad-t'}">${pOk?'right':'wrong'}</b> (${cur.title})`;
+  $('resW').textContent='That clip began at '+fmt(qStart)+' in the video. Your span: '+fmt(cur.s)+' to '+fmt(cur.e)+'.';
+  $('submit').disabled=true;
+  $('next').textContent='Next clip';
+  $('cover').style.display='none';
+  renderChips();
+  r.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('resetStats').onclick=()=>{stats={cor:0,tot:0,str:0};missed=new Set();sv('mh3_stats',stats);sv('mh3_missed',[]);resetQuizUI();};
+
+renderList();
+</script>
+</body>
+</html>
